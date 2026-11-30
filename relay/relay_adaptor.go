@@ -193,6 +193,9 @@ func GetTaskAdaptor(platform constant.TaskPlatform) channel.TaskAdaptor {
 	if platform == apimodels.Platform {
 		return &apimodels.Adaptor{}
 	}
+	if platform == apimodels.VideoPlatform {
+		return &apimodels.VideoAdaptor{}
+	}
 	plugin, ok := ResolveTaskPluginForPlatform(pluginruntime.DefaultRegistry.Generation(), platform)
 	if !ok {
 		return nil
@@ -206,6 +209,9 @@ func GetTaskAdaptor(platform constant.TaskPlatform) channel.TaskAdaptor {
 func getTaskAdaptorForRequest(c *gin.Context, platform constant.TaskPlatform) (constant.TaskPlatform, channel.TaskAdaptor) {
 	if platform == apimodels.Platform {
 		return platform, &apimodels.Adaptor{}
+	}
+	if platform == apimodels.VideoPlatform {
+		return platform, &apimodels.VideoAdaptor{}
 	}
 	if c != nil {
 		if value, exists := c.Get(pluginruntime.ContextKeyPinnedPlugin); exists {

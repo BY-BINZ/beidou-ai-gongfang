@@ -788,7 +788,7 @@ func executeTaskSubmissionWith(
 
 	stage = "insert"
 	task := model.InitTask(result.Platform, relayInfo)
-	if result.Platform == apimodels.Platform {
+	if result.Platform == apimodels.Platform || result.Platform == apimodels.VideoPlatform {
 		task.PrivateData.Key = relayInfo.ApiKey
 	}
 	task.PrivateData.Execution = service.TaskExecutionSnapshotFromContext(c)
@@ -902,7 +902,7 @@ func executeTaskSubmissionWith(
 }
 
 func presentTaskSubmission(c *gin.Context, outcome *taskSubmissionOutcome) {
-	if outcome.Task.Platform == apimodels.Platform {
+	if outcome.Task.Platform == apimodels.Platform || outcome.Task.Platform == apimodels.VideoPlatform {
 		c.JSON(http.StatusOK, gin.H{"code": 200, "data": gin.H{"taskId": outcome.Task.TaskID}})
 		return
 	}

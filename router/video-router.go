@@ -21,7 +21,9 @@ func SetVideoRouter(router *gin.Engine) {
 		middleware.PrepareTaskPluginEndpoint(),
 		middleware.Distribute(),
 		func(c *gin.Context) {
-			controller.RelayTaskPluginEndpoint(c, controller.RelayTask)
+			controller.APIMODELSVideo(c, func(c *gin.Context) {
+				controller.RelayTaskPluginEndpoint(c, controller.RelayTask)
+			})
 		},
 	)
 
@@ -41,8 +43,12 @@ func SetVideoRouter(router *gin.Engine) {
 		c.Next()
 	}, middleware.Distribute())
 	{
-		videoV1Router.GET("/video/generations", controller.RelayTaskFetch)
-		videoV1Router.GET("/video/generations/:task_id", controller.RelayTaskFetch)
+		videoV1Router.GET("/video/generations", func(c *gin.Context) {
+			controller.APIMODELSVideoFetch(c, controller.RelayTaskFetch)
+		})
+		videoV1Router.GET("/video/generations/:task_id", func(c *gin.Context) {
+			controller.APIMODELSVideoFetch(c, controller.RelayTaskFetch)
+		})
 		videoV1Router.POST("/videos/:video_id/remix", controller.RelayTask)
 	}
 }
